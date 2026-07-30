@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thư viện Game Mầm non & Tiểu học</title>
+<script>
+  (function() {
+    var loc = window.location;
+    var path = loc.pathname;
+    // Nếu truy cập dạng /120 (chưa có gạch chéo cuối), tự chuyển sang /120/games/index.html
+    if (!path.endsWith('/') && !path.endsWith('.html')) {
+      loc.replace(path + '/games/index.html');
+    } else {
+      loc.replace('./games/index.html');
+    }
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=games/index.html">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#fbbf24">
+<style>
+body{font-family:system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;background:linear-gradient(135deg,#e0f2fe,#fef9c3);margin:0;padding:20px;text-align:center}
+a{font-weight:800;font-size:1.2rem;color:#0369a1;background:#fff;padding:16px 28px;border-radius:999px;border:4px solid #fbbf24;text-decoration:none;display:inline-block;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+</style>
+</head>
+<body>
+<div>
+  <h2>🎓 Thư viện Game Mầm Non & Tiểu Học</h2>
+  <p style="color:#64748b;font-weight:700">Đang chuyển hướng...</p>
+  <a id="btnLink" href="games/index.html">Mở Thư Viện 120 Games →</a>
+</div>
+<script>
+  var btn = document.getElementById('btnLink');
+  var path = window.location.pathname;
+  if (!path.endsWith('/') && !path.endsWith('.html')) {
+    btn.href = path + '/games/index.html';
+  }
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('[PWA] ServiceWorker registered:', reg.scope))
+        .catch(err => console.log('[PWA] ServiceWorker failed:', err));
+    });
+  }
+</script>
+</body>
+</html>

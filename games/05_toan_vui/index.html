@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toán vui tiểu học — 20 games</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:linear-gradient(135deg,#f0f9ff,#fef9c3 50%,#fce7f3);min-height:100vh;color:#1f2937}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 40px}
+a.back{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:#fff;border:3px solid #fbbf24;border-radius:999px;font-weight:900;font-size:14px;text-decoration:none;color:#78350f;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,.08);transition:transform .15s ease}
+a.back:hover{transform:scale(1.04)}
+header{position:relative;background:#fff;border:6px solid #d97706;border-radius:28px;padding:12px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08);overflow:hidden;margin-bottom:20px}
+.banner-img{width:100%;height:auto;object-fit:contain;border-radius:20px;display:block;box-shadow:0 6px 20px rgba(0,0,0,.08);border:3px solid #fef3c7}
+@media(max-width:640px){.banner-img{border-radius:14px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border:4px solid #e2e8f0;border-radius:24px;padding:18px;text-decoration:none;color:inherit;box-shadow:0 8px 0 #cbd5e1;transition:.15s;display:flex;flex-direction:column;align-items:center;text-align:center}
+.card:hover{transform:translateY(-4px);border-color:#d97706;box-shadow:0 12px 0 #d9770655}
+.num{font-size:12px;font-weight:900;color:#0284c7;background:#e0f2fe;padding:2px 10px;border-radius:999px;align-self:flex-start}
+.emoji{font-size:46px;line-height:1;margin:8px 0 4px}
+.card h3{margin:4px 0 2px;font-size:1.1rem;font-weight:900;color:#0f172a}
+.card p{margin:4px 0 0;font-size:12.5px;font-weight:700;color:#64748b;line-height:1.35}
+.note{margin-top:24px;text-align:center;font-weight:800;font-size:13px;color:#64748b;background:rgba(255,255,255,.8);padding:10px;border-radius:999px;border:2px dashed #cbd5e1}
+.zalo-floating-widget{position:fixed;right:16px;bottom:16px;width:310px;z-index:9999;filter:drop-shadow(0 14px 35px rgba(0,0,0,.25));animation:zaloFloatIn .4s cubic-bezier(.175,.885,.32,1.275);transition:transform .3s ease,opacity .3s ease}
+.zalo-floating-widget.hidden{display:none}
+@keyframes zaloFloatIn{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.zalo-close-btn{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:#f43f5e;color:#fff;border:2px solid #fff;font-weight:900;font-size:13px;cursor:pointer;z-index:12;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(244,63,94,.4);transition:transform .2s ease}
+.zalo-close-btn:hover{transform:scale(1.15) rotate(90deg);background:#e11d48}
+.zalo-bg-container{position:relative;width:100%}
+.zalo-girl-img{width:100%;height:auto;display:block;pointer-events:none}
+.zalo-board-content{position:absolute;top:43.5%;left:14.5%;right:14.5%;bottom:6%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:2px 2px;box-sizing:border-box;overflow-y:auto;overflow-x:hidden}
+.zalo-title{font-weight:900;font-size:12px;color:#0284c7;text-transform:uppercase;letter-spacing:.3px;margin-bottom:1px;line-height:1.2}
+.zalo-sub{font-size:9.5px;font-weight:800;color:#64748b;margin-bottom:6px;line-height:1.2}
+.zalo-group-list{width:100%;display:flex;flex-direction:column;gap:5px}
+.zalo-item{display:flex;align-items:center;gap:5px;background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:5px 7px;text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;cursor:pointer;width:100%;box-sizing:border-box}
+.zalo-item:hover{transform:translateY(-2px);border-color:#0284c7;background:#e0f2fe;box-shadow:0 3px 8px rgba(2,132,199,.15)}
+.zalo-badge{background:#0068ff;color:#fff;font-weight:900;font-size:8.5px;padding:2px 4px;border-radius:5px;letter-spacing:.2px;flex-shrink:0}
+.zalo-info{flex:1;text-align:left;line-height:1.15;min-width:0}
+.zalo-info strong{display:block;font-size:10.5px;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zalo-info small{display:block;font-size:8.5px;color:#64748b;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zalo-arrow{color:#0284c7;font-weight:900;font-size:10px;flex-shrink:0}
+.zalo-toggle-bubble{position:fixed;right:20px;bottom:20px;background:linear-gradient(135deg,#0068ff,#0284c7);color:#fff;border:3px solid #fff;border-radius:999px;padding:10px 18px;font-weight:900;font-size:13px;cursor:pointer;z-index:9998;box-shadow:0 8px 20px rgba(0,104,255,.35);transition:transform .2s ease}
+.zalo-toggle-bubble:hover{transform:scale(1.08)}
+.zalo-toggle-bubble.hidden{display:none}
+@media(max-width:640px){.zalo-floating-widget{right:8px;bottom:8px;width:260px}}
+</style></head><body>
+<div class="wrap">
+  <a class="back" href="../index.html">← Tất cả chủ đề</a>
+  <header>
+    <img src="https://cdn.gamma.app/tucfo1p4mu6dsi2/generated-images/Hdm58EZunc7PJNB4Y1bQp.png" alt="Toán vui tiểu học" class="banner-img" onerror="this.style.display='none'">
+  </header>
+  <div class="grid">
+    <a class="card" href="game_01_Dem_1_10.html">
+      <div class="num">01</div>
+      <div class="emoji">🔢</div>
+      <h3>Đếm từ 1 đến 10</h3>
+      <p>Nhận biết số lượng · Tiểu học</p>
+    </a>
+    <a class="card" href="game_02_Cong_trong_10.html">
+      <div class="num">02</div>
+      <div class="emoji">➕</div>
+      <h3>Cộng trong phạm vi 10</h3>
+      <p>Phép cộng vui · Tiểu học</p>
+    </a>
+    <a class="card" href="game_03_Tru_trong_10.html">
+      <div class="num">03</div>
+      <div class="emoji">➖</div>
+      <h3>Trừ trong phạm vi 10</h3>
+      <p>Phép trừ vui · Tiểu học</p>
+    </a>
+    <a class="card" href="game_04_Cong_trong_20.html">
+      <div class="num">04</div>
+      <div class="emoji">➕</div>
+      <h3>Cộng trong phạm vi 20</h3>
+      <p>Lớp 1 · Tiểu học</p>
+    </a>
+    <a class="card" href="game_05_Tru_trong_20.html">
+      <div class="num">05</div>
+      <div class="emoji">➖</div>
+      <h3>Trừ trong phạm vi 20</h3>
+      <p>Lớp 1 · Tiểu học</p>
+    </a>
+    <a class="card" href="game_06_So_sanh.html">
+      <div class="num">06</div>
+      <div class="emoji">⚖️</div>
+      <h3>So sánh số</h3>
+      <p>Lớn hơn, bé hơn, bằng · Tiểu học</p>
+    </a>
+    <a class="card" href="game_07_Hinh_hoc_co_ban.html">
+      <div class="num">07</div>
+      <div class="emoji">⬜</div>
+      <h3>Hình học cơ bản</h3>
+      <p>Tròn, vuông, tam giác · Tiểu học</p>
+    </a>
+    <a class="card" href="game_08_Dem_vat.html">
+      <div class="num">08</div>
+      <div class="emoji">🧸</div>
+      <h3>Đếm đồ vật</h3>
+      <p>Quan sát và đếm · Tiểu học</p>
+    </a>
+    <a class="card" href="game_09_Bang_cuu_chuong_2.html">
+      <div class="num">09</div>
+      <div class="emoji">✖️</div>
+      <h3>Bảng cửu chương 2</h3>
+      <p>Nhân 2 vui · Tiểu học</p>
+    </a>
+    <a class="card" href="game_10_Bang_cuu_chuong_5.html">
+      <div class="num">10</div>
+      <div class="emoji">✖️</div>
+      <h3>Bảng cửu chương 5</h3>
+      <p>Nhân 5 vui · Tiểu học</p>
+    </a>
+    <a class="card" href="game_11_Chu_vi_don_gian.html">
+      <div class="num">11</div>
+      <div class="emoji">📏</div>
+      <h3>Đo lường đơn giản</h3>
+      <p>Dài hơn / ngắn hơn · Tiểu học</p>
+    </a>
+    <a class="card" href="game_12_Tien_VND.html">
+      <div class="num">12</div>
+      <div class="emoji">💵</div>
+      <h3>Làm quen tiền Việt</h3>
+      <p>Nhận biết mệnh giá cơ bản · Tiểu học</p>
+    </a>
+    <a class="card" href="game_13_Dong_ho.html">
+      <div class="num">13</div>
+      <div class="emoji">🕐</div>
+      <h3>Xem đồng hồ tròn giờ</h3>
+      <p>7 giờ, 12 giờ… · Tiểu học</p>
+    </a>
+    <a class="card" href="game_14_Thu_tu.html">
+      <div class="num">14</div>
+      <div class="emoji">🔢</div>
+      <h3>Thứ tự số</h3>
+      <p>Trước – sau – giữa · Tiểu học</p>
+    </a>
+    <a class="card" href="game_15_Phan_nua.html">
+      <div class="num">15</div>
+      <div class="emoji">🌗</div>
+      <h3>Một nửa vui</h3>
+      <p>Chia đôi đơn giản · Tiểu học</p>
+    </a>
+    <a class="card" href="game_16_Bai_toan_loi_van.html">
+      <div class="num">16</div>
+      <div class="emoji">📝</div>
+      <h3>Bài toán lời văn ngắn</h3>
+      <p>Đọc hiểu + tính · Tiểu học</p>
+    </a>
+    <a class="card" href="game_17_Dem_nhay.html">
+      <div class="num">17</div>
+      <div class="emoji">🐸</div>
+      <h3>Đếm nhảy 2, 5, 10</h3>
+      <p>Quy luật số · Tiểu học</p>
+    </a>
+    <a class="card" href="game_18_Toan_nhanh.html">
+      <div class="num">18</div>
+      <div class="emoji">⚡</div>
+      <h3>Toán nhanh 60 giây tinh thần</h3>
+      <p>Tính nhẩm vui · Tiểu học</p>
+    </a>
+    <a class="card" href="game_19_Do_luong_khoi_luong.html">
+      <div class="num">19</div>
+      <div class="emoji">⚖️</div>
+      <h3>Nặng – nhẹ</h3>
+      <p>So sánh khối lượng · Tiểu học</p>
+    </a>
+    <a class="card" href="game_20_Toan_tro_choi.html">
+      <div class="num">20</div>
+      <div class="emoji">🎮</div>
+      <h3>Toán qua trò chơi</h3>
+      <p>Ô cửa số bí mật · Tiểu học</p>
+    </a></div>
+  <p class="note">Mỗi game: chọn HS · CRUD câu hỏi · avatar · localStorage · tải HTML · import/export JSON</p>
+</div>
+
+<!-- Floating Zalo Widget -->
+<div id="zaloWidget" class="zalo-floating-widget">
+  <button type="button" class="zalo-close-btn" onclick="toggleZaloWidget()" title="Thu gọn">✕</button>
+  <div class="zalo-bg-container">
+    <img src="../img/bgpu.png" alt="Zalo Helper" class="zalo-girl-img" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='../../img/bgpu.png';}">
+    <div class="zalo-board-content">
+      <div class="zalo-title">💬 CỘNG ĐỒNG ZALO</div>
+      <div class="zalo-sub">Gia nhập nhóm giáo viên ETA</div>
+      <div class="zalo-group-list">
+        <a href="https://zalo.me/g/vspgsg486" target="_blank" rel="noopener noreferrer" class="zalo-item">
+          <span class="zalo-badge">Zalo</span>
+          <div class="zalo-info">
+            <strong>Nhóm CNTT</strong>
+            <small>Hỗ trợ CNTT & Kỹ thuật</small>
+          </div>
+          <span class="zalo-arrow">➔</span>
+        </a>
+        <a href="https://zalo.me/g/uditpr888" target="_blank" rel="noopener noreferrer" class="zalo-item">
+          <span class="zalo-badge">Zalo</span>
+          <div class="zalo-info">
+            <strong>Nhóm Tài Liệu ĐT</strong>
+            <small>Kho tài liệu điện tử ETA</small>
+          </div>
+          <span class="zalo-arrow">➔</span>
+        </a>
+        <a href="https://zalo.me/g/uditpr888" target="_blank" rel="noopener noreferrer" class="zalo-item">
+          <span class="zalo-badge">Zalo</span>
+          <div class="zalo-info">
+            <strong>Khối KNTT 1</strong>
+            <small>Nhóm Kết nối tri thức lớp 1</small>
+          </div>
+          <span class="zalo-arrow">➔</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+<button type="button" id="zaloToggleBubble" class="zalo-toggle-bubble hidden" onclick="toggleZaloWidget()" title="Mở Zalo">
+  💬 Nhóm Zalo ETA
+</button>
+
+<script>
+function closeInfoPopup() {
+  const popup = document.getElementById('infoPopup');
+  if (popup) popup.style.display = 'none';
+}
+function toggleZaloWidget() {
+  const widget = document.getElementById('zaloWidget');
+  const bubble = document.getElementById('zaloToggleBubble');
+  if (widget.classList.contains('hidden')) {
+    widget.classList.remove('hidden');
+    bubble.classList.add('hidden');
+  } else {
+    widget.classList.add('hidden');
+    bubble.classList.remove('hidden');
+  }
+}
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('../sw.js')
+      .then(reg => console.log('[PWA] ServiceWorker registered:', reg.scope))
+      .catch(err => console.log('[PWA] ServiceWorker failed:', err));
+  });
+}
+</script>
+</body></html>

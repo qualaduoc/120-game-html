@@ -1,0 +1,14 @@
+# Apache Configuration for Web & Games
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+</IfModule>
+
+# Correct MIME Types for PWA and Web Games
+<IfModule mod_mime.c>
+  AddType application/manifest+json .webmanifest .json
+  AddType text/html .html
+  AddType text/css .css
+  AddType application/javascript .js
+</IfModule>
